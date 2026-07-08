@@ -15,8 +15,11 @@ def get_secret(secret_name):
     val = os.getenv(secret_name)
     if val:
         return val
-    if hasattr(st, "secrets") and secret_name in st.secrets:
-        return st.secrets[secret_name]
+    try:
+        if hasattr(st, "secrets") and secret_name in st.secrets:
+            return st.secrets[secret_name]
+    except Exception:
+        pass
     return None
 
 # Azure AI Search setup
