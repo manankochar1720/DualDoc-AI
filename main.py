@@ -11,16 +11,24 @@ from dotenv import load_dotenv
 # Load environment variables 
 load_dotenv()
 
+def get_secret(secret_name):
+    val = os.getenv(secret_name)
+    if val:
+        return val
+    if hasattr(st, "secrets") and secret_name in st.secrets:
+        return st.secrets[secret_name]
+    return None
+
 # Azure AI Search setup
-search_endpoint = os.getenv("AZURE_SEARCH_ENDPOINT")
-search_key = os.getenv("AZURE_SEARCH_KEY")
-index_name = os.getenv("AZURE_SEARCH_INDEX")
+search_endpoint = get_secret("AZURE_SEARCH_ENDPOINT")
+search_key = get_secret("AZURE_SEARCH_KEY")
+index_name = get_secret("AZURE_SEARCH_INDEX")
 
 # Azure OpenAI setup
 openai_client = AzureOpenAI(
-    api_key=os.getenv("AZURE_OPENAI_KEY"),
-    azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
-    api_version=os.getenv("AZURE_OPENAI_API_VERSION")
+    api_key=get_secret("AZURE_OPENAI_KEY"),
+    azure_endpoint=get_secret("AZURE_OPENAI_ENDPOINT"),
+    api_version=get_secret("AZURE_OPENAI_API_VERSION")
 )
 
 # Create search index
